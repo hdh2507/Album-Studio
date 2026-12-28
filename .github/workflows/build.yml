@@ -1,3 +1,4 @@
+
 name: Tao APK
 
 on:
@@ -8,20 +9,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Unzip source
         run: unzip AlbumStudio-source.zip -d source
+
       - name: Build APK
         run: |
           cd "$(dirname "$(find source -name settings.gradle -print -quit)")"
           gradle assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: AlbumStudio-APK
